@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <File Path="docker-compose.yml" />
+    <File Path="Dockerfile" />
+    <Project Path="src/ProviderOptimizer.API/ProviderOptimizer.API.csproj" />
+    <Project Path="src/ProviderOptimizer.Application/ProviderOptimizer.Application.csproj" />
+    <Project Path="src/ProviderOptimizer.Domain/ProviderOptimizer.Domain.csproj" />
+    <Project Path="src/ProviderOptimizer.Infrastructure/ProviderOptimizer.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ProviderOptimizer.Tests/ProviderOptimizer.Tests.csproj" />
+  </Folder>
+</Solution>

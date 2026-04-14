@@ -1,0 +1,61 @@
+C4Container
+    title Sistema de Asistencias - Contenedores
+System_Boundary(system1, "Usuarios") {
+    Person(user, "Usuario App")
+    Person(provider, "Proveedor App")
+}
+    System_Boundary(system, "Sistema de Asistencias") {
+
+        Container(apiGateway, "API Gateway", "Nginx / AWS API Gateway", "Punto de entrada")
+        Container(auth, "Servicio Autenticación", ".NET", "JWT / OAuth2")
+        Container(ars, "AssistanceRequestService", ".NET", "Gestión de solicitudes")
+         ContainerDb(db, "PostgreSQL (RDS)", "Relational DB", "Persistencia")
+        Container(pos, "ProviderOptimizerService", ".NET", "Optimización de proveedor")
+        Container(ns, "NotificationsService", ".NET", "Notificaciones")
+       
+        Container(ls, "LocationService", ".NET", "Geolocalización")
+
+       
+        ContainerDb(cache, "Redis", "Cache", "Datos de ubicación")
+
+        Container(queue, "SQS", "Queue", "Procesamiento async")
+        Container(pubsub, "SNS", "Pub/Sub", "Eventos")
+
+        Container(storage, "S3", "Storage", "Archivos/logs")
+
+    }
+  System_Boundary(system3, "Servicios") {
+        System_Ext(maps, "Maps API")
+ 
+       System_Ext(notifExt, "Proveedor Notificaciones")
+
+  }
+    Rel(user, apiGateway, "HTTPS")
+    Rel(provider, apiGateway, "HTTPS")
+
+    Rel(apiGateway, auth, "Autenticación")
+    Rel(apiGateway, ars, "Solicitudes")
+    Rel(apiGateway, pos, "Optimización")
+    Rel(apiGateway, ns, "Notificaciones")
+    Rel(apiGateway, ls, "Ubicación")
+
+    Rel(ars, db, "<br/><br/>CRUD")
+    Rel(pos, db, "Lectura <br/> proveedores")
+    Rel(ls, cache, "Cache <br/>ubicación")
+
+    Rel(ars, queue, "Publica evento")
+    Rel(queue, pos, "Consume")
+
+    Rel(pos, pubsub, "Publica resultado")
+    Rel(pubsub, ns, "Consume")
+
+    Rel(ns, notifExt, "Envía <br/>notificación")
+
+    Rel(ls, maps, "Consulta geolocalización")
+
+    UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")
+    UpdateRelStyle(apiGateway, auth, $offsetY="-15", $offsetX="-30")
+    UpdateRelStyle(apiGateway, pos, $offsetY="-15", $offsetX="-180")
+    UpdateRelStyle(pos, db, $offsetY="15", $offsetX="-30")
+    UpdateRelStyle(ls , cache, $offsetY="15", $offsetX="-30")
+    UpdateRelStyle(apiGateway, ls, $offsetY="100", $offsetX="5")

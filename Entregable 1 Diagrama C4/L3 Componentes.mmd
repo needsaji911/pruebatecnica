@@ -1,0 +1,41 @@
+C4Component
+    title ProviderOptimizerService - Componentes
+     Enterprise_Boundary(b1, "Servicios") {
+    ContainerDb(db, "PostgreSQL")
+     }
+    Container_Boundary(pos, "ProviderOptimizerService") {
+ Component(repo, "ProviderRepository", "Infrastructure", "Acceso a datos")
+ Component(usecase, "OptimizeProviderUseCase", "Application", "Caso de uso principal")
+    
+
+        
+
+        Component(service, "OptimizationService", "Domain", "Lógica de negocio")
+    Component(controller, "ProviderOptimizerController", "API", "Endpoints REST")
+       
+
+        Component(rules, "SelectionRules", "Domain", "Reglas de selección")
+
+        Component(distance, "DistanceCalculator", "Domain", "Cálculo distancia")
+        Component(eta, "EtaCalculator", "Domain", "Cálculo ETA")
+        Component(score, "ScoreCalculator", "Domain", "Cálculo score")
+
+    }
+    Enterprise_Boundary(b2, "Servicios") {
+System_Ext(locationApi, "Location API")}
+
+    
+
+    Rel(controller, usecase, "Invoca")
+    Rel(usecase, service, "Orquesta")
+
+    Rel(service, rules, "Aplica reglas")
+    Rel(service, distance, "Calcula distancia")
+    Rel(service, eta, "Calcula ETA")
+    Rel(service, score, "Calcula score")
+
+    Rel(usecase, repo, "Consulta proveedores")
+    Rel(repo, db, "SQL")
+
+    Rel(usecase, locationApi, "Consulta ubicación")
+     UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")

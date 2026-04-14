@@ -1,0 +1,28 @@
+C4Context
+
+    title Sistema de Asistencias Vehiculares - Contexto
+ Enterprise_Boundary(sistema, "Usuarios") {
+    Person(user, "Usuario", "Solicita asistencia desde<br/> app móvil")
+     
+    Person(provider, "Proveedor", "Recibe y atiende servicios")
+
+ }
+ Enterprise_Boundary(b1, "Sistema") {
+  System(system, "Sistema de Asistencias", "Gestiona solicitudes y<br/> asignación inteligente")
+ }
+  Enterprise_Boundary(b2, "Servicios") {
+    System_Ext(maps, "API Geolocalización", "Cálculo de distancia/ETA")
+    System_Ext(notifications, "Servicio de Notificaciones", "Push/SMS")
+  }
+    Rel(user, system, "Solicita asistencia ")
+    Rel(provider, system, "Recibe asignaciones")
+
+    Rel(system, maps, "Consulta ubicación")
+    Rel(system, notifications, "Envía notificaciones")
+
+    %% UpdateElementStyle(user, $fontColor="red", $bgColor="grey", $borderColor="red")
+      UpdateRelStyle(user, system, $textColor="blue", $lineColor="blue", $offsetX="5")
+      UpdateRelStyle(provider, system, $textColor="blue", $lineColor="blue", $offsetX="50")
+      UpdateRelStyle(system, maps, $textColor="blue", $lineColor="blue", $offsetY="-40", $offsetX="-150")
+      UpdateRelStyle(system, notifications, $textColor="blue", $lineColor="blue", $offsetY="-40", $offsetX="-50")
+      UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")

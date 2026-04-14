@@ -1,0 +1,119 @@
+classDiagram
+    direction TB
+
+  
+    %% API LAYER
+   
+    class ProviderOptimizerController {
+        +POST /optimize(request)
+        +GET /providers/available()
+    }
+
+   
+    %% APPLICATION LAYER
+
+    class OptimizeProviderUseCase {
+        +Execute(request) OptimizationResultDTO
+    }
+
+    class ProviderDTO {
+        +Id
+        +Name
+        +Latitude
+        +Longitude
+        +Rating
+        +Availability
+    }
+
+    class OptimizationResultDTO {
+        +ProviderId
+        +ETA
+        +Distance
+        +Score
+    }
+
+
+    %% DOMAIN LAYER
+
+    class Provider {
+        +Id
+        +Name
+        +Location
+        +Rating
+        +Availability
+        +IsAvailable()
+    }
+
+    class Location {
+        +Latitude
+        +Longitude
+    }
+
+    class AssistanceRequest {
+        +Id
+        +UserLocation
+        +ServiceType
+    }
+
+    class OptimizationService {
+        +SelectBestProvider(providers, request)
+    }
+
+    class DistanceCalculator {
+        +Calculate(origin, destination)
+    }
+
+    class EtaCalculator {
+        +Estimate(distance)
+    }
+
+    class ScoreCalculator {
+        +Compute(provider, distance, eta)
+    }
+
+
+    %% INFRASTRUCTURE
+ 
+    class IProviderRepository {
+        <<interface>>
+        +GetAvailableProviders()
+    }
+
+    class ProviderRepository {
+        +GetAvailableProviders()
+    }
+
+    class ILocationService {
+        <<interface>>
+        +GetDistance(origin, destination)
+    }
+
+    class LocationService {
+        +GetDistance(origin, destination)
+    }
+
+    %% =========================
+    %% RELACIONES
+    %% =========================
+
+    ProviderOptimizerController --> OptimizeProviderUseCase
+
+    OptimizeProviderUseCase --> IProviderRepository
+    OptimizeProviderUseCase --> OptimizationService
+    OptimizeProviderUseCase --> ILocationService
+
+    OptimizeProviderUseCase --> OptimizationResultDTO
+    OptimizeProviderUseCase --> ProviderDTO
+
+    ProviderRepository ..|> IProviderRepository
+    LocationService ..|> ILocationService
+
+    OptimizationService --> DistanceCalculator
+    OptimizationService --> EtaCalculator
+    OptimizationService --> ScoreCalculator
+
+    OptimizationService --> Provider
+    OptimizationService --> AssistanceRequest
+
+    Provider --> Location
+    AssistanceRequest --> Location
